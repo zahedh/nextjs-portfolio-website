@@ -4,9 +4,9 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 ## Project Overview
 
-**portfolio-site** — personal portfolio site (Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS v4), designed in Figma and implemented with Claude Code. Full brief, stack, engineering standard, and project-specific rules live in `.context/projects/portfolio-site.md` — read that before working in this repo.
+**portfolio-site** — personal portfolio site (Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS v4), designed in Figma and implemented with Claude Code. Full brief, stack, engineering standard, and project-specific rules live in `.context/projects/nextjs-portfolio-website/brief.md` — read that before working in this repo.
 
-Engineering standard: Next.js / React, **Showcase** tier. `.context/engineering/tiers.md` owns what that obliges; `.context/engineering/nextjs-react.md` owns how it is evidenced in this stack.
+Engineering standard: Next.js / React, **Showcase** tier. `.context/workflow/engineering-tiers.md` owns what that obliges; `.context/code/nextjs-react.md` owns how it is evidenced in this stack.
 
 ## Running locally
 
@@ -20,7 +20,7 @@ npm run validate      # Full checkpoint: type-check + lint + prettier-check + te
 
 ## Role division
 
-`.context/tool-guidance/agent-roles.md` owns who plans, executes and reviews; read it rather than relying on a summary here. Claude executes by default. Codex executes only when the owner opts in for a task, and then these mechanics apply:
+`.context/tools/agent-roles.md` owns who plans, executes and reviews; read it rather than relying on a summary here. Claude executes by default. Codex executes only when the owner opts in for a task, and then these mechanics apply:
 
 - Codex works from a brief under `docs/briefs/` naming its source task, files, constraints and verification commands. The brief and ledger shapes, and the handoff procedure, come from the `claude-codex-handoff` skill.
 - After each dispatch, append to `docs/progress.md`: status, files changed, and the validation result.
@@ -29,7 +29,7 @@ npm run validate      # Full checkpoint: type-check + lint + prettier-check + te
 
 ## Git
 
-Git authority is declared in `.context/projects/portfolio-site.md`: an agent may branch, commit, push and open the pull request. It never merges, never commits to `master`, and never rewrites history. Branches and pull requests follow `.context/engineering/tickets.md` and `.context/engineering/pr-template.md`; commit messages follow `.context/engineering/commits.md`.
+Git authority is declared in `.context/projects/nextjs-portfolio-website/brief.md`: an agent may branch, commit, push and open the pull request. It never merges, never commits to `master`, and never rewrites history. Branches and pull requests follow `.context/workflow/tickets.md` and `.context/workflow/pr-template.md`; commit messages follow `.context/workflow/commits.md`.
 
 ## Small fixes
 
@@ -55,7 +55,7 @@ The folder map, a traced page request and what lint enforces are in `ARCHITECTUR
 
 ## Repo-local conventions
 
-> Conventions specific to this repo that the context hub does not already cover. The hub owns code style, testing, and communication — read `.context/engineering/code-style.md`, `.context/engineering/testing.md`, and `.context/engineering/nextjs-react.md` first. This section adds only what is specific here.
+> Conventions specific to this repo that the context hub does not already cover. The hub owns code style, testing, and communication — read `.context/code/style.md`, `.context/code/testing.md`, and `.context/code/nextjs-react.md` first. This section adds only what is specific here.
 
 ### Imports
 
