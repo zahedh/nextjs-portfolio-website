@@ -151,6 +151,7 @@ export const en = {
     chatGPT: 'ChatGPT',
     gemini: 'Gemini',
     noteBookLM: 'NotebookLM',
+    wisprFlow: 'Wispr Flow',
     promptEngineering: 'Prompt Engineering',
     contextEngineering: 'Context Engineering',
 

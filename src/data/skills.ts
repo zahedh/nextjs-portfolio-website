@@ -51,6 +51,7 @@ import {
   FolderTree,
   Layers,
   MessageSquareCode,
+  Mic,
   MousePointer2,
   Network,
   NotebookPen,
@@ -412,6 +413,12 @@ export const skillsData: Skill[] = [
     id: 'notebooklm',
     label: en.skillLabels.noteBookLM,
     icon: NotebookPen,
+    category: 'ai',
+  },
+  {
+    id: 'wispr-flow',
+    label: en.skillLabels.wisprFlow,
+    icon: Mic,
     category: 'ai',
   },
 
