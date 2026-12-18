@@ -6,12 +6,18 @@ import {
   ExperienceSection,
   ContributionsSection,
 } from '@/components/ui/sections';
+import { getYearsOfExperience } from '@/lib/date';
 
+/**
+ * The home page. Anything that depends on today's date is read here, on the
+ * server, and passed down: a client component reading the clock would disagree
+ * with the prerendered HTML and fail hydration.
+ */
 export default function Home() {
   return (
     <div className="screen-parent">
-      <HeroSection />
-      <ContributionsSection />
+      <HeroSection yearsOfExperience={getYearsOfExperience()} />
+      <ContributionsSection currentYear={new Date().getFullYear()} />
       <SkillsSection />
       <ProjectsSection />
       <ExperienceSection />

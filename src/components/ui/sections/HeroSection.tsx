@@ -10,6 +10,7 @@ import {
 import { HeroFloatingOrbs, Rocket } from '@/components/ui/animations';
 import { en } from '@/language';
 import { useTheme } from '@/hooks/utilityHooks';
+import { capitalise, spellNumber } from '@/lib/utils';
 import { Download } from 'lucide-react';
 
 // Snaps to Projects like every nav link; the section's entrance does the arriving.
@@ -19,13 +20,24 @@ function handleProjectsClick(mouseEvent?: React.MouseEvent<HTMLElement>): void {
 }
 
 /**
+ * Props for {@link HeroSection}.
+ *
+ * - `yearsOfExperience` - for the headline, counted by the server parent so the
+ *   prerendered page and the browser agree on it.
+ */
+interface HeroSectionProps {
+  yearsOfExperience: number;
+}
+
+/**
  * Hero section introducing the portfolio and primary value proposition.
+ * Accepts {@link HeroSectionProps}.
  *
  * The page wrapper already pads past the fixed header. The hero cancels that
  * clearance so it is not carried on top of the section's own padding, which
  * would leave the composition sitting low in its band.
  */
-export function HeroSection() {
+export function HeroSection({ yearsOfExperience }: HeroSectionProps) {
   // The rocket takes the resolved theme rather than reading it itself; it
   // relights the running scene on a change instead of remounting.
   const { isDark } = useTheme();
@@ -46,7 +58,10 @@ export function HeroSection() {
             <p className="hero-eyebrow">{en.heroSection.eyebrow}</p>
           </div>
           <Heading as="h1" className="hero-headline">
-            {en.heroSection.headline}
+            {en.heroSection.headline.replace(
+              '{{years}}',
+              capitalise(spellNumber(yearsOfExperience))
+            )}
           </Heading>
           <BodyText className="hero-supporting-text">
             {en.heroSection.supportingText}

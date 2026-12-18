@@ -1,6 +1,3 @@
-import { getYearsOfExperience } from '@/lib/date';
-import { capitalise, spellNumber } from '@/lib/utils';
-
 /** English copy used throughout the UI. */
 export const en = {
   // Navigation Labels
@@ -49,7 +46,7 @@ export const en = {
   heroSection: {
     name: 'Zahed Heidari',
     eyebrow: 'Senior Software Engineer · Blue Beck',
-    headline: `Over a million users. ${capitalise(spellNumber(getYearsOfExperience()))} years shipping.`,
+    headline: 'Over a million users. {{years}} years shipping.',
     supportingText:
       'I build full stack web and mobile products, and the AI that runs inside them.',
     primaryButton: 'See the work',

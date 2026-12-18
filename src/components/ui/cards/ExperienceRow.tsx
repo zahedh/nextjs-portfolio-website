@@ -3,16 +3,30 @@
 import { useState } from 'react';
 import { JobCard } from '@/components/ui/cards/JobCard';
 import { JobStack } from '@/components/ui/cards/JobStack';
-import { formatRoleDuration, startYear } from '@/lib/date';
+import { startYear } from '@/lib/date';
 import { isJobActive } from '@/data/experience';
 import { cn } from '@/lib/utils';
 import { JobExperience } from '@/types/experience';
 
 /**
- * One role on the rail. Owns the expanded state because the card and the stack
- * beside it are siblings that reveal together from a single control.
+ * Props for {@link ExperienceRow}.
+ *
+ * - `job` - the role shown on this row.
+ * - `duration` - how long the role ran, worked out by the server parent. An
+ *   ongoing role counts to today, so reading the clock here would disagree
+ *   with the prerendered page and fail hydration.
  */
-export function ExperienceRow({ job }: { job: JobExperience }) {
+interface ExperienceRowProps {
+  job: JobExperience;
+  duration: string;
+}
+
+/**
+ * One role on the rail. Owns the expanded state because the card and the stack
+ * beside it are siblings that reveal together from a single control. Accepts
+ * {@link ExperienceRowProps}.
+ */
+export function ExperienceRow({ job, duration }: ExperienceRowProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const active = isJobActive(job);
 
@@ -32,7 +46,7 @@ export function ExperienceRow({ job }: { job: JobExperience }) {
             active && 'experience-duration-active'
           )}
         >
-          {formatRoleDuration(job.startDate, job.endDate)}
+          {duration}
         </span>
       </div>
       <JobCard job={job} onToggle={() => setIsExpanded((open) => !open)} />

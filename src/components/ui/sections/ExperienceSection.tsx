@@ -1,6 +1,7 @@
 import { Section } from '@/components';
 import { ExperienceRow } from '@/components/ui/cards';
 import { jobExperiences } from '@/data';
+import { formatRoleDuration } from '@/lib/date';
 import { groupJobsByCompany } from '@/lib/ui-logic';
 import { en } from '@/language';
 
@@ -22,7 +23,11 @@ export function ExperienceSection() {
 
             <div className="experience-group-roles">
               {group.jobs.map((job) => (
-                <ExperienceRow key={job.id} job={job} />
+                <ExperienceRow
+                  key={job.id}
+                  job={job}
+                  duration={formatRoleDuration(job.startDate, job.endDate)}
+                />
               ))}
             </div>
           </section>

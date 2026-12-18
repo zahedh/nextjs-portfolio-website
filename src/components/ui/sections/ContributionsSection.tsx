@@ -8,9 +8,23 @@ import { buildEmptyYear } from '@/lib/ui-logic';
 import { ActivityCalendarData } from '@/types/github';
 import { ContributionsCalendar } from './ContributionsCalendar';
 
-/** The activity band under the hero: a year's total, its pills, and the year. */
-export function ContributionsSection() {
-  const currentYear = new Date().getFullYear();
+/**
+ * Props for {@link ContributionsSection}.
+ *
+ * - `currentYear` - the newest year on offer, read by the server parent so the
+ *   prerendered pills and the browser agree on it.
+ */
+interface ContributionsSectionProps {
+  currentYear: number;
+}
+
+/**
+ * The activity band under the hero: a year's total, its pills, and the year.
+ * Accepts {@link ContributionsSectionProps}.
+ */
+export function ContributionsSection({
+  currentYear,
+}: ContributionsSectionProps) {
   const previousYear = currentYear - 1;
   const [selectedYear, setSelectedYear] = useState(currentYear);
   const [activities, setActivities] = useState<ActivityCalendarData[]>([]);
