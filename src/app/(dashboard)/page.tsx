@@ -4,6 +4,7 @@ import {
   ProjectsSection,
   AboutSection,
   ExperienceSection,
+  SpeakingSection,
   ContributionsSection,
 } from '@/components/ui/sections';
 import { getYearsOfExperience } from '@/lib/date';
@@ -21,6 +22,7 @@ export default function Home() {
       <SkillsSection />
       <ProjectsSection />
       <ExperienceSection />
+      <SpeakingSection />
       <AboutSection />
     </div>
   );

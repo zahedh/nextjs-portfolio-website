@@ -6,3 +6,4 @@ export { ProjectCard } from './ProjectCard';
 export { TechStack } from './TechStack';
 export { JobStack } from './JobStack';
 export { ExperienceRow } from './ExperienceRow';
+export { TalkCard } from './TalkCard';

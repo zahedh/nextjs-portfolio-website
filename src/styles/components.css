@@ -465,15 +465,9 @@
   .project-card-feature-spanning {
     @apply md:row-span-2;
   }
-  /* One warm ramp for every project. The artboard draws an AI project with this
-     cover, so it was never a category signal; the card's glyph carries that. */
-  /* Fixed at every width, 182px from lg as drawn in .design/Main.dc.html. The
-     cover does not absorb slack: the feature card is sized by its own content
-     and the compact cards stretch to meet it, so a card with no neighbours is
-     the same height as one with them. */
-  .project-card-cover {
-    @apply relative block h-[154px] shrink-0 lg:h-[182px];
-
+  /* One warm ramp for every project cover and talk card. The artboard draws an
+     AI project with it, so it was never a category signal; the glyph is. */
+  .cover-ramp {
     --cover-a: var(--cover-brand);
     --cover-b: color-mix(in oklab, var(--cover-a) 45%, var(--cover-end));
 
@@ -483,6 +477,13 @@
       var(--cover-b) 52%,
       var(--cover-end) 100%
     );
+  }
+  /* Fixed at every width, 182px from lg as drawn in .design/Main.dc.html. The
+     cover does not absorb slack: the feature card is sized by its own content
+     and the compact cards stretch to meet it, so a card with no neighbours is
+     the same height as one with them. */
+  .project-card-cover {
+    @apply relative block h-[154px] shrink-0 lg:h-[182px];
   }
   /* Reserves the space a two-line title and two-line summary would need, so the
      card is the same height whichever project is featured and the grid cannot
@@ -651,8 +652,10 @@
   .footer-social-links {
     @apply flex flex-wrap items-center gap-x-[18px];
   }
-  .footer-social-link {
-    @apply text-body-sm hover:text-fg-strong hover:decoration-accent text-fg-secondary decoration-line py-2.5 font-mono underline underline-offset-4 transition-colors;
+  /* The site's text link: the footer's social links, and the speaking
+     section's Sessionize and recording links. */
+  .mono-link {
+    @apply text-body-sm hover:text-fg-strong hover:decoration-accent text-fg-secondary decoration-line inline-flex w-fit items-center gap-1 py-2.5 font-mono underline underline-offset-4 transition-colors;
   }
   .footer-meta {
     @apply text-meta border-line text-fg-secondary flex w-full items-center justify-between border-t pt-6 font-mono;
