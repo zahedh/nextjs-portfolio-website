@@ -1,12 +1,11 @@
 import type { StaticImageData } from 'next/image';
-import { aboutPhoto } from '@/images';
+import { aboutAudiencePhoto, aboutPhoto } from '@/images';
 import { en } from '@/language';
 
 /** A photo and its text in the About carousel. */
 export type AboutPhoto = {
   image: StaticImageData;
   alt: string;
-  caption?: string;
 };
 
 /** Ordered photos, starting with the portrait shown on arrival. */
@@ -14,6 +13,10 @@ export const aboutPhotos: readonly [AboutPhoto, ...AboutPhoto[]] = [
   {
     image: aboutPhoto,
     alt: en.aboutSection.photoAlt,
+  },
+  {
+    image: aboutAudiencePhoto,
+    alt: en.aboutSection.audiencePhotoAlt,
   },
 ];
 
