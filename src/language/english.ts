@@ -70,9 +70,9 @@ export const en = {
       languages: 'Languages',
       frameworks: 'Frameworks and libraries',
       design: 'Design',
-      aiTooling: 'AI',
+      aiTooling: 'AI tools',
       aiPractice: 'AI engineering',
-      toolingAndPractice: 'Tooling and practice',
+      toolingAndPractice: 'Tools and platforms',
     },
   },
 
