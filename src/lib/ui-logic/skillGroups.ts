@@ -8,6 +8,7 @@ export const skillGroupOrder: SkillGroup[] = [
   'frameworks',
   'design',
   'toolingAndPractice',
+  'collaboration',
 ];
 
 const skillGroupByCategory: Record<SkillCategory, SkillGroup> = {
@@ -23,9 +24,9 @@ const skillGroupByCategory: Record<SkillCategory, SkillGroup> = {
   ai: 'aiTooling',
   'ai-practice': 'aiPractice',
   'dev-tools': 'toolingAndPractice',
-  collaboration: 'toolingAndPractice',
+  collaboration: 'collaboration',
   os: 'toolingAndPractice',
-  methodologies: 'toolingAndPractice',
+  methodologies: 'collaboration',
 };
 
 /** Groups skills without discarding their more specific categories. */
@@ -37,6 +38,7 @@ export function groupSkills(skills: Skill[]): Record<SkillGroup, Skill[]> {
     aiTooling: [],
     aiPractice: [],
     toolingAndPractice: [],
+    collaboration: [],
   };
 
   for (const skill of skills) {

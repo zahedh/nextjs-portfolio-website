@@ -73,6 +73,7 @@ export const en = {
       aiTooling: 'AI tools',
       aiPractice: 'AI engineering',
       toolingAndPractice: 'Tools and platforms',
+      collaboration: 'Collaboration',
     },
   },
 

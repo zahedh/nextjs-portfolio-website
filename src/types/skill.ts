@@ -31,4 +31,5 @@ export type SkillGroup =
   | 'design'
   | 'aiTooling'
   | 'aiPractice'
-  | 'toolingAndPractice';
+  | 'toolingAndPractice'
+  | 'collaboration';
