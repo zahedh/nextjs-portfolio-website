@@ -13,5 +13,7 @@ export interface Talk {
   title: string;
   subtitle: string;
   summary: string;
+  /** More of the abstract, shown after the summary from lg, where the card has room beside the video. */
+  details?: string;
   venues: TalkVenue[];
 }

@@ -39,6 +39,11 @@ export function TalkCard({ talk, now }: TalkCardProps) {
           <p className="text-fg-secondary text-body-sm md:text-body mt-4 max-w-[58ch]">
             {talk.summary}
           </p>
+          {talk.details && (
+            <p className="text-fg-secondary text-body mt-3 hidden max-w-[58ch] lg:block">
+              {talk.details}
+            </p>
+          )}
         </div>
 
         {recording && (
