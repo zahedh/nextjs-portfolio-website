@@ -63,6 +63,13 @@ export const en = {
     ],
     credentialsHeading: 'A few highlights',
     photoAlt: 'Zahed Heidari, smiling in sunglasses at a café table',
+    photoCarousel: {
+      label: 'About photos',
+      roleDescription: 'carousel',
+      previous: 'Previous photo',
+      next: 'Next photo',
+      status: 'Photo {{current}} of {{total}}. {{description}}',
+    },
   },
 
   skillsSection: {
