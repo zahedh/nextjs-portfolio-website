@@ -7,7 +7,6 @@ export type AboutPhoto = {
   image: StaticImageData;
   alt: string;
   caption?: string;
-  stickers?: readonly string[];
 };
 
 /** Ordered photos, starting with the portrait shown on arrival. */
@@ -15,7 +14,6 @@ export const aboutPhotos: readonly [AboutPhoto, ...AboutPhoto[]] = [
   {
     image: aboutPhoto,
     alt: en.aboutSection.photoAlt,
-    stickers: en.aboutSection.stickers,
   },
 ];
 

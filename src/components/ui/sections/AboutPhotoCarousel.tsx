@@ -6,7 +6,6 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TertiaryButton } from '@/components/ui/buttons/TertiaryButton';
 import type { AboutPhoto } from '@/data/about';
 import { en } from '@/language';
-import styles from './AboutSection.module.css';
 
 type AboutPhotoCarouselProps = {
   photos: readonly [AboutPhoto, ...AboutPhoto[]];
@@ -45,20 +44,6 @@ export function AboutPhotoCarousel({ photos }: AboutPhotoCarouselProps) {
           sizes="(min-width: 48rem) 640px, 704px"
           className="rounded-lg object-cover object-[50%_35%]"
         />
-        {photo.stickers && (
-          <ul
-            className={`${styles.stickers} pointer-events-none absolute inset-0`}
-          >
-            {photo.stickers.map((sticker) => (
-              <li
-                key={sticker}
-                className="font-display text-body lg:text-title-sm absolute rounded-full px-3 py-1.5 font-bold whitespace-nowrap text-neutral-900 shadow-lg shadow-black/35 lg:px-4 lg:py-2"
-              >
-                {sticker}
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
       {hasMultiplePhotos && (
         <div className="mt-6 flex items-center justify-between gap-3">

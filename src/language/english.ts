@@ -56,7 +56,6 @@ export const en = {
   },
 
   aboutSection: {
-    stickers: ['tech nerd', 'gym rat', 'wannabe vocalist'],
     narrativeParagraphs: [
       "I build web and mobile apps that people rely on every day, so I care about getting them right, not just getting them out. Building with AI agents hasn't changed that; if anything, it's made the standards matter more.",
       "I like getting better at things, whether that's code, lifting or singing. Most of it comes down to turning up consistently.",
