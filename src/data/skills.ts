@@ -306,13 +306,13 @@ export const skillsData: Skill[] = [
     id: 'eslint',
     label: en.skillLabels.eSLint,
     icon: SiEslint,
-    category: 'testing',
+    category: 'dev-tools',
   },
   {
     id: 'prettier',
     label: en.skillLabels.prettier,
     icon: SiPrettier,
-    category: 'testing',
+    category: 'dev-tools',
   },
 
   // API & Development
