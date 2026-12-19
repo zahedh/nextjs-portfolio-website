@@ -67,7 +67,7 @@ export function TalkCard({ talk, now }: TalkCardProps) {
                     '{{event}}',
                     venue.event
                   )}
-                  className="mono-link"
+                  className="mono-link mono-link-accent"
                 >
                   {en.speakingSection.watchRecording}
                   <ExternalLink aria-hidden className="size-3.5 shrink-0" />

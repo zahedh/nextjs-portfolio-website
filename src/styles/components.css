@@ -657,6 +657,11 @@
   .mono-link {
     @apply text-body-sm hover:text-fg-strong hover:decoration-accent text-fg-secondary decoration-line inline-flex w-fit items-center gap-1 py-2.5 font-mono underline underline-offset-4 transition-colors;
   }
+  /* Declared after .mono-link so the accent wins on source order. Hover
+     follows .link-accent. */
+  .mono-link-accent {
+    @apply text-fg-accent decoration-accent/50 hover:text-brand-900 hover:decoration-accent dark:hover:text-brand-300;
+  }
   .footer-meta {
     @apply text-meta border-line text-fg-secondary flex w-full items-center justify-between border-t pt-6 font-mono;
   }

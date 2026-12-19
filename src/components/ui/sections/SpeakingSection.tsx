@@ -17,7 +17,7 @@ export function SpeakingSection() {
           href={SESSIONIZE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mono-link"
+          className="mono-link mono-link-accent"
         >
           {en.speakingSection.sessionizeLink}
           <ExternalLink aria-hidden className="size-3.5 shrink-0" />
