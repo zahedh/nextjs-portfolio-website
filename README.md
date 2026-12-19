@@ -81,8 +81,8 @@ Then open [http://localhost:3000](http://localhost:3000).
 Create `.env.local` in the project root:
 
 ```bash
-# GitHub personal access token with the read:user scope
-GITHUB_TOKEN=your_github_personal_access_token
+# Fine-grained GitHub token: public repositories, read-only, no other permissions
+GITHUB_TOKEN=your_github_token
 ```
 
 Without it, the contributions calendar shows its error state.

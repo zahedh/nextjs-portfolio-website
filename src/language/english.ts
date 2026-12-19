@@ -17,7 +17,7 @@ export const en = {
     title: 'Zahed Heidari · Senior Software Engineer',
     pageTitle: '{{page}} | Zahed Heidari',
     description:
-      'Senior Software Engineer at Blue Beck. I build full stack web and mobile products, and the AI that runs inside them.',
+      'Senior Software Engineer at Blue Beck. I build full stack web and mobile products, and the AI tooling that helps teams ship them.',
     keywords: [
       'Zahed Heidari',
       'Next.js Portfolio',
@@ -48,7 +48,7 @@ export const en = {
     eyebrow: 'Senior Software Engineer · Blue Beck',
     headline: 'Over a million users. {{years}} years shipping.',
     supportingText:
-      'I build full stack web and mobile products, and the AI that runs inside them.',
+      'I build full stack web and mobile products, and the AI tooling that helps teams ship them.',
     primaryButton: 'See the work',
     secondaryButton: 'Download CV',
     downloadCvAriaLabel: 'Download CV (PDF)',
