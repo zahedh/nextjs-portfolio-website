@@ -6,6 +6,7 @@ export const en = {
   skills: 'Skills',
   projects: 'Projects',
   experience: 'Experience',
+  speaking: 'Speaking',
   contact: 'Contact',
   closeMenu: 'Close menu',
   menu: 'Menu',
@@ -56,18 +57,18 @@ export const en = {
   },
 
   aboutSection: {
-    stickers: ['tech nerd', 'gym rat', 'wannabe vocalist'],
     narrativeParagraphs: [
       "I build web and mobile apps that people rely on every day, so I care about getting them right, not just getting them out. Building with AI agents hasn't changed that; if anything, it's made the standards matter more.",
       "I like getting better at things, whether that's code, lifting or singing. Most of it comes down to turning up consistently.",
     ],
     credentialsHeading: 'A few highlights',
     photoAlt: 'Zahed Heidari, smiling in sunglasses at a café table',
+    audiencePhotoAlt:
+      'Zahed speaking beside a screen in front of a seated audience',
+    treePhotoAlt: 'Zahed and Jamie smiling in sunglasses beside a large tree',
     photoCarousel: {
       label: 'About photos',
-      roleDescription: 'carousel',
-      previous: 'Previous photo',
-      next: 'Next photo',
+      show: 'Show {{description}}',
       status: 'Photo {{current}} of {{total}}. {{description}}',
     },
   },

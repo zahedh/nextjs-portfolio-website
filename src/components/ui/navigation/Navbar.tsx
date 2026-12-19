@@ -1,5 +1,6 @@
 'use client';
 
+import { useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { en } from '@/language';
@@ -12,6 +13,7 @@ const SECTIONS = [
   { id: 'skills', label: en.skills },
   { id: 'projects', label: en.projects },
   { id: 'experience', label: en.experience },
+  { id: 'speaking', label: en.speaking },
   { id: 'about', label: en.about },
   { id: 'contact', label: en.contact },
 ] as const;
@@ -33,15 +35,22 @@ export function Navbar() {
 
   // Every nav link snaps to its section rather than scrolling there: the phone
   // sheet fades over the jump, and on desktop the section's entrance carries it.
+  const scrollToSection = useCallback(
+    (id: string) => {
+      if (id === 'home') window.scrollTo({ top: 0, behavior: 'instant' });
+      else document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+      pinSection(id);
+    },
+    [pinSection]
+  );
+
   const handleNavClick = (
     mouseEvent: React.MouseEvent<HTMLAnchorElement>,
     id: string
   ) => {
     if (!isHome) return;
     mouseEvent.preventDefault();
-    if (id === 'home') window.scrollTo({ top: 0, behavior: 'instant' });
-    else document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
-    pinSection(id);
+    scrollToSection(id);
   };
 
   return (
@@ -76,7 +85,7 @@ export function Navbar() {
       <MobileMenu
         links={links}
         activeSection={currentSection}
-        onNavigate={handleNavClick}
+        onNavigate={isHome ? scrollToSection : undefined}
       />
     </nav>
   );

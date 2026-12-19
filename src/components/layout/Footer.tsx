@@ -8,7 +8,7 @@ import { Download } from 'lucide-react';
 /** Site footer: closing pitch and contact actions, with secondary navigation alongside. */
 export function Footer() {
   return (
-    <footer className="footer" id="contact">
+    <footer className="footer scroll-mt-header" id="contact">
       <div className="footer-container">
         <div className="footer-primary">
           <div className="footer-pitch">
