@@ -10,6 +10,8 @@ export const talks: Talk[] = [
     subtitle: 'Learning to Think With AI',
     summary:
       'AI as a reasoning partner rather than a faster way to type, and the mental models that keep a developer in control of their craft.',
+    details:
+      'AI tools are often presented as a way to write code faster, but their real value may lie in how they help developers think. I share practical examples from everyday development work: debugging complex issues, navigating unfamiliar systems, and structuring technical decisions when evaluating new approaches.',
     venues: [
       { event: 'Macc Tech', city: 'Macclesfield', date: 'Apr 2026' },
       { event: 'Practically AI', city: 'Manchester', date: 'May 2026' },

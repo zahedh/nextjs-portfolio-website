@@ -247,6 +247,9 @@ export const en = {
     sessionizeLink: 'Sessionize profile',
     watchRecording: 'Watch recording',
     watchRecordingAriaLabel: 'Watch recording from {{event}}',
+    playRecordingAriaLabel: 'Play the recording from {{event}}',
+    recordingTitle: 'Recording of {{title}} at {{event}}',
+    recordingCaption: 'Recorded at {{event}} · {{city}}',
     upcoming: 'Upcoming',
   },
 
