@@ -71,6 +71,7 @@ export const en = {
       frameworks: 'Frameworks and libraries',
       design: 'Design',
       aiTooling: 'AI',
+      aiPractice: 'AI engineering',
       toolingAndPractice: 'Tooling and practice',
     },
   },
@@ -155,6 +156,7 @@ export const en = {
     wisprFlow: 'Wispr Flow',
     promptEngineering: 'Prompt Engineering',
     contextEngineering: 'Context Engineering',
+    agentOrchestration: 'Agent Orchestration',
 
     // Operating Systems
     macOS: 'macOS',

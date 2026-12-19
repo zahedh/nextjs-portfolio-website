@@ -21,6 +21,7 @@ export type SkillCategory =
   | 'api'
   | 'collaboration'
   | 'ai'
+  | 'ai-practice'
   | 'os'
   | 'methodologies';
 
@@ -29,4 +30,5 @@ export type SkillGroup =
   | 'frameworks'
   | 'design'
   | 'aiTooling'
+  | 'aiPractice'
   | 'toolingAndPractice';
