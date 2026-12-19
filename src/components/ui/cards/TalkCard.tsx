@@ -84,7 +84,8 @@ export function TalkCard({ talk, now }: TalkCardProps) {
                 {venue.event}
               </span>
               <span className="text-fg-muted text-body-sm">{venue.city}</span>
-              {venue.recordingUrl && (
+              {/* The embedded recording already plays above. */}
+              {venue.recordingUrl && venue !== recording?.venue && (
                 <a
                   href={venue.recordingUrl}
                   target="_blank"
