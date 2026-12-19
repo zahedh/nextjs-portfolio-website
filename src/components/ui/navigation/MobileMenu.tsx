@@ -15,10 +15,7 @@ type MobileMenuLink = { id: string; label: string; href: string };
 type MobileMenuProps = {
   links: readonly MobileMenuLink[];
   activeSection: string | null;
-  onNavigate: (
-    mouseEvent: React.MouseEvent<HTMLAnchorElement>,
-    id: string
-  ) => void;
+  onNavigate?: (id: string) => void;
 };
 
 /**
@@ -35,6 +32,7 @@ export function MobileMenu({
   const menuId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const pendingSection = useRef<string | null>(null);
 
   useBodyScrollLock(isOpen);
 
@@ -46,8 +44,12 @@ export function MobileMenu({
       closeRef.current?.focus();
     } else if (!isOpen && dialog.open) {
       dialog.close();
+      // Resolve the anchor after the scroll lock has released and focus has returned.
+      const section = pendingSection.current;
+      pendingSection.current = null;
+      if (section) onNavigate?.(section);
     }
-  }, [isOpen]);
+  }, [isOpen, onNavigate]);
 
   // A hidden modal would leave the page inert and scroll-locked, so widening
   // past the phone layout (rotating to landscape on a tablet) closes it.
@@ -64,7 +66,10 @@ export function MobileMenu({
     mouseEvent: React.MouseEvent<HTMLAnchorElement>,
     id: string
   ) => {
-    onNavigate(mouseEvent, id);
+    if (onNavigate) {
+      mouseEvent.preventDefault();
+      pendingSection.current = id;
+    }
     setIsOpen(false);
   };
 

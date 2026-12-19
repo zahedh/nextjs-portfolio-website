@@ -6,6 +6,7 @@ export const en = {
   skills: 'Skills',
   projects: 'Projects',
   experience: 'Experience',
+  speaking: 'Speaking',
   contact: 'Contact',
   closeMenu: 'Close menu',
   menu: 'Menu',
