@@ -64,6 +64,7 @@ export const en = {
     photoAlt: 'Zahed Heidari, smiling in sunglasses at a café table',
     audiencePhotoAlt:
       'Zahed speaking beside a screen in front of a seated audience',
+    treePhotoAlt: 'Zahed and Jamie smiling in sunglasses beside a large tree',
     photoCarousel: {
       label: 'About photos',
       show: 'Show {{description}}',
