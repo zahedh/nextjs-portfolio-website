@@ -41,6 +41,7 @@ export const en = {
     projects: "What I've Worked On",
     about: 'A Bit About Me',
     experience: "Where I've Worked",
+    speaking: "Where I've Spoken",
   },
 
   heroSection: {
@@ -70,6 +71,7 @@ export const en = {
       frameworks: 'Frameworks and libraries',
       design: 'Design',
       aiTooling: 'AI',
+      aiPractice: 'AI engineering',
       toolingAndPractice: 'Tooling and practice',
     },
   },
@@ -154,6 +156,7 @@ export const en = {
     wisprFlow: 'Wispr Flow',
     promptEngineering: 'Prompt Engineering',
     contextEngineering: 'Context Engineering',
+    agentOrchestration: 'Agent Orchestration',
 
     // Operating Systems
     macOS: 'macOS',
@@ -237,6 +240,13 @@ export const en = {
     'Open source': 'Open source',
     Public: 'Public',
     Private: 'Private',
+  },
+
+  speakingSection: {
+    sessionizeLink: 'Sessionize profile',
+    watchRecording: 'Watch recording',
+    watchRecordingAriaLabel: 'Watch recording from {{event}}',
+    upcoming: 'Upcoming',
   },
 
   jobDisplay: {

@@ -1,0 +1,74 @@
+/* Phone: a vertical rail. Each stop draws the segment leaving it, so the one
+   into an upcoming stop can be dashed on its own. */
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+}
+.stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 1.875rem;
+}
+.dot {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+}
+.upcoming .dot {
+  background: var(--color-raised);
+  border: 2px solid var(--color-accent);
+}
+.stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 17px;
+  /* Reaches the next stop's dot: the track gap plus that dot's top offset. */
+  bottom: calc(-1.375rem - 0.1875rem);
+  border-left: 2px solid var(--color-neutral-500);
+}
+.stop:has(+ .upcoming)::after {
+  border-left-style: dashed;
+}
+
+/* From md the rail runs across. Here each stop draws the segment arriving at
+   its dot, so a column's width is the distance between dots. Columns are a
+   fixed width rather than a share of the card, so the rail does not stretch. */
+@media (min-width: 48rem) {
+  .track {
+    flex-direction: row;
+    gap: 0;
+  }
+  .stop {
+    /* ponytail: shrinks to fit five or more stops at md, cramped; keep the
+       rail vertical below lg for those when a fifth venue arrives. */
+    flex: 0 1 11rem;
+    min-width: 0;
+    padding: 1.75rem 1.125rem 0 0;
+  }
+  .dot {
+    top: 0;
+  }
+  .stop:not(:last-child)::after {
+    content: none;
+  }
+  .stop + .stop::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: calc(-100% + 14px);
+    width: calc(100% - 14px);
+    border-top: 2px solid var(--color-neutral-500);
+  }
+  /* Two classes to match the specificity of the segment rule above. */
+  .stop.upcoming::before {
+    border-top-style: dashed;
+  }
+}

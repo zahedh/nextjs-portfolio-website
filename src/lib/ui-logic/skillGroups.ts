@@ -3,6 +3,7 @@ import { Skill, SkillCategory, SkillGroup } from '@/types/skill';
 // AI tooling leads: the specialism the page argues for. Position carries it; the label stays neutral.
 export const skillGroupOrder: SkillGroup[] = [
   'aiTooling',
+  'aiPractice',
   'languages',
   'frameworks',
   'design',
@@ -20,6 +21,7 @@ const skillGroupByCategory: Record<SkillCategory, SkillGroup> = {
   api: 'toolingAndPractice',
   design: 'design',
   ai: 'aiTooling',
+  'ai-practice': 'aiPractice',
   'dev-tools': 'toolingAndPractice',
   collaboration: 'toolingAndPractice',
   os: 'toolingAndPractice',
@@ -33,6 +35,7 @@ export function groupSkills(skills: Skill[]): Record<SkillGroup, Skill[]> {
     frameworks: [],
     design: [],
     aiTooling: [],
+    aiPractice: [],
     toolingAndPractice: [],
   };
 

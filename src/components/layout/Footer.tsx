@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { en } from '@/language';
+import { SESSIONIZE_URL } from '@/data';
 import { BodyText, SubHeading } from '@/components/text';
 import { CopyEmailButton, TertiaryButton } from '@/components/ui';
 import { Download } from 'lucide-react';
@@ -41,7 +42,7 @@ export function Footer() {
               href="https://www.linkedin.com/in/zahed-heidari-56602b183/"
               target="_blank"
               rel="noopener noreferrer"
-              className="footer-social-link"
+              className="mono-link"
             >
               {en.footerSection.linkedInLabel}
             </a>
@@ -49,15 +50,15 @@ export function Footer() {
               href="https://github.com/zahedh"
               target="_blank"
               rel="noopener noreferrer"
-              className="footer-social-link"
+              className="mono-link"
             >
               {en.footerSection.gitHubLabel}
             </a>
             <a
-              href="https://sessionize.com/zahedheidari/"
+              href={SESSIONIZE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="footer-social-link"
+              className="mono-link"
             >
               {en.footerSection.sessionizeLabel}
             </a>

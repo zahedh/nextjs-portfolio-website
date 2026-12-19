@@ -109,7 +109,7 @@ export function ProjectCard({ project, variant, className }: ProjectCardProps) {
       aria-label={label}
       onClick={openProject}
     >
-      <span className="project-card-cover" aria-hidden>
+      <span className="project-card-cover cover-ramp" aria-hidden>
         <ProjectCategoryMarks
           project={project}
           className="category-marks-on-cover"

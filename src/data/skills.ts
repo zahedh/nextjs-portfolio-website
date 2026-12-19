@@ -57,6 +57,7 @@ import {
   NotebookPen,
   Sparkles,
   Terminal,
+  Workflow,
 } from 'lucide-react';
 import { en } from '@/language';
 import { Skill } from '@/types/skill';
@@ -389,13 +390,19 @@ export const skillsData: Skill[] = [
     id: 'prompt-engineering',
     label: en.skillLabels.promptEngineering,
     icon: MessageSquareCode,
-    category: 'ai',
+    category: 'ai-practice',
   },
   {
     id: 'context-engineering',
     label: en.skillLabels.contextEngineering,
     icon: FolderTree,
-    category: 'ai',
+    category: 'ai-practice',
+  },
+  {
+    id: 'agent-orchestration',
+    label: en.skillLabels.agentOrchestration,
+    icon: Workflow,
+    category: 'ai-practice',
   },
   {
     id: 'chatgpt',
