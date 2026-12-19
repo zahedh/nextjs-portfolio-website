@@ -122,9 +122,9 @@
   /* The whole measured distance between a heading and its content. The
      declaration in .section-heading-row subtracts .section-inner's row gap so
      the rendered gap equals this value rather than exceeding it. */
-  --spacing-heading-gap: 3.5rem;
+  --spacing-heading-gap: 4rem;
   /* Closes a section by the same measure that opens it. Keep the two in step. */
-  --spacing-section-end: 3.5rem;
+  --spacing-section-end: 4rem;
   --spacing-block: 2rem;
   --spacing-block-lg: 2.5rem;
   --spacing-stack: 1.5rem;
