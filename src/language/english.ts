@@ -69,6 +69,10 @@ export const en = {
     photoCarousel: {
       label: 'About photos',
       show: 'Show {{description}}',
+      pause: 'Pause slideshow',
+      play: 'Play slideshow',
+      expand: 'View photo full screen',
+      close: 'Close photo',
       status: 'Photo {{current}} of {{total}}. {{description}}',
     },
   },
