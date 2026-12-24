@@ -18,22 +18,13 @@ npm run validate      # Full checkpoint: type-check + lint + prettier-check + te
 
 `npm run validate` is the per-task checkpoint, not `git diff --check`. `GITHUB_TOKEN` is required for the Contributions section; without it the section shows its error state.
 
-## Role division
+## Documentation
 
-`.context/tools/agent-roles.md` owns who plans, executes and reviews; read it rather than relying on a summary here. Claude executes by default. Codex executes only when the owner opts in for a task, and then these mechanics apply:
-
-- Codex works from a brief under `docs/briefs/` naming its source task, files, constraints and verification commands. The brief and ledger shapes, and the handoff procedure, come from the `claude-codex-handoff` skill.
-- After each dispatch, append to `docs/progress.md`: status, files changed, and the validation result.
-
-`docs/README.md` is the documentation standard pointer; read it before creating any document under `docs/`. `docs/` is gitignored at the Showcase tier, so archive rather than delete, and date brief filenames.
+`docs/README.md` is the documentation standard pointer; read it before creating any document under `docs/`. `docs/` is gitignored at the Showcase tier, so archive rather than delete.
 
 ## Git
 
 Git authority is declared in `.context/projects/nextjs-portfolio-website/brief.md`: an agent may branch, commit, push and open the pull request. It never merges, never commits to `master`, and never rewrites history. Branches and pull requests follow `.context/workflow/tickets.md` and `.context/workflow/pr-template.md`; commit messages follow `.context/workflow/commits.md`.
-
-## Small fixes
-
-The small-fix workflow override in `.context/AGENTS.md` applies to scoped bug fixes and review follow-ups. Here that means: inspect and establish the root cause → propose the fix once → patch → run focused checks → run `npm run validate` once. Do not create a brief, design specification, implementation plan, worktree, or branch for these fixes.
 
 ## Architecture
 
