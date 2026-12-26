@@ -4,9 +4,9 @@ This file provides guidance to Codex and other agents when working with code in 
 
 ## Project Overview
 
-**portfolio-site** — personal portfolio site (Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS v4), designed in Figma and implemented with Claude Code. Full brief, stack, engineering standard, and project-specific rules live in `.context/projects/nextjs-portfolio-website/brief.md` — read that before working in this repo.
+**portfolio-site** — personal portfolio site (Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS v4), designed in Figma and implemented with Claude Code. Full brief, stack, engineering standard, and project-specific rules live in `context-hub/projects/nextjs-portfolio-website/brief.md` — read that before working in this repo.
 
-Engineering standard: Next.js / React, **Showcase** tier. `.context/workflow/engineering-tiers.md` owns what that obliges; `.context/code/nextjs-react.md` owns how it is evidenced in this stack.
+Engineering standard: Next.js / React, **Showcase** tier. `context-hub/workflow/engineering-tiers.md` owns what that obliges; `context-hub/code/nextjs-react.md` owns how it is evidenced in this stack.
 
 ## Running locally
 
@@ -20,11 +20,11 @@ npm run validate      # Full checkpoint: type-check + lint + prettier-check + te
 
 ## Documentation
 
-`DESIGN.md` is the authority on how the site looks, moves and sounds; read it before building or changing UI. `.context/workflow/project-docs.md` is the documentation standard; read it before creating any document under `docs/`. `docs/` is gitignored at the Showcase tier, so archive rather than delete.
+`DESIGN.md` is the authority on how the site looks, moves and sounds; read it before building or changing UI. `context-hub/workflow/project-docs.md` is the documentation standard; read it before creating any document under `docs/`. `docs/` is gitignored at the Showcase tier, so archive rather than delete.
 
 ## Git
 
-Git authority is declared in `.context/projects/nextjs-portfolio-website/brief.md`: an agent may branch, commit, push and open the pull request. It never merges, never commits to `master`, and never rewrites history. Branches and pull requests follow `.context/workflow/tickets.md` and `.context/workflow/pr-template.md`; commit messages follow `.context/workflow/commits.md`.
+Git authority is declared in `context-hub/projects/nextjs-portfolio-website/brief.md`: an agent may branch, commit, push and open the pull request. It never merges, never commits to `master`, and never rewrites history. Branches and pull requests follow `context-hub/workflow/tickets.md` and `context-hub/workflow/pr-template.md`; commit messages follow `context-hub/workflow/commits.md`.
 
 ## Architecture
 
@@ -46,7 +46,7 @@ The folder map, a traced page request and what lint enforces are in `ARCHITECTUR
 
 ## Repo-local conventions
 
-> Conventions specific to this repo that the context hub does not already cover. The hub owns code style, testing, and communication — read `.context/code/style.md`, `.context/code/testing.md`, and `.context/code/nextjs-react.md` first. This section adds only what is specific here.
+> Conventions specific to this repo that the context hub does not already cover. The hub owns code style, testing, and communication — read `context-hub/code/style.md`, `context-hub/code/testing.md`, and `context-hub/code/nextjs-react.md` first. This section adds only what is specific here.
 
 ### Imports
 
@@ -135,5 +135,4 @@ A toggle says which of its options is active by changing **fill and border**, ne
 
 ## Personal context
 
-The user's private context hub is mounted at `.context/` (gitignored).
-Read `.context/AGENTS.md` first on every task; it routes to the rest.
+The user's rules live in a private context hub, which each tool loads from its own global config. A path starting with `context-hub/` is in that repo, not this one.
