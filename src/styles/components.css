@@ -478,7 +478,7 @@
       var(--cover-end) 100%
     );
   }
-  /* Fixed at every width, 182px from lg as drawn in .design/Main.dc.html. The
+  /* Fixed at every width, 182px from lg as drawn on the agreed artboard. The
      cover does not absorb slack: the feature card is sized by its own content
      and the compact cards stretch to meet it, so a card with no neighbours is
      the same height as one with them. */

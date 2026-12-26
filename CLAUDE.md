@@ -20,7 +20,7 @@ npm run validate      # Full checkpoint: type-check + lint + prettier-check + te
 
 ## Documentation
 
-`docs/README.md` is the documentation standard pointer; read it before creating any document under `docs/`. `docs/` is gitignored at the Showcase tier, so archive rather than delete.
+`DESIGN.md` is the authority on how the site looks, moves and sounds; read it before building or changing UI. `.context/workflow/project-docs.md` is the documentation standard; read it before creating any document under `docs/`. `docs/` is gitignored at the Showcase tier, so archive rather than delete.
 
 ## Git
 
