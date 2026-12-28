@@ -24,7 +24,7 @@ npm run validate      # Full checkpoint: type-check + lint + prettier-check + te
 
 ## Git
 
-Git authority is declared in `context-hub/projects/nextjs-portfolio-website/brief.md`: an agent may branch, commit, push and open the pull request. It never merges, never commits to `master`, and never rewrites history. Branches and pull requests follow `context-hub/workflow/tickets.md` and `context-hub/workflow/pr-template.md`; commit messages follow `context-hub/workflow/commits.md`.
+Git authority is declared in `context-hub/projects/nextjs-portfolio-website/brief.md`: an agent may branch, commit, push and open the pull request. It never merges, never commits to `main`, and never rewrites history. Branches and pull requests follow `context-hub/workflow/tickets.md` and `context-hub/workflow/pr-template.md`; commit messages follow `context-hub/workflow/commits.md`.
 
 ## Architecture
 
