@@ -45,16 +45,20 @@ import {
 } from 'react-icons/si';
 import { FaWindows } from 'react-icons/fa';
 import {
+  Blocks,
   Braces,
   Drama,
   Film,
   FolderTree,
+  Gauge,
   Layers,
   MessageSquareCode,
   Mic,
   MousePointer2,
   Network,
   NotebookPen,
+  Plug,
+  Smartphone,
   Sparkles,
   Terminal,
   Workflow,
@@ -303,6 +307,12 @@ export const skillsData: Skill[] = [
     category: 'testing',
   },
   {
+    id: 'detox',
+    label: en.skillLabels.detox,
+    icon: Smartphone,
+    category: 'testing',
+  },
+  {
     id: 'eslint',
     label: en.skillLabels.eSLint,
     icon: SiEslint,
@@ -402,6 +412,24 @@ export const skillsData: Skill[] = [
     id: 'agent-orchestration',
     label: en.skillLabels.agentOrchestration,
     icon: Workflow,
+    category: 'ai-practice',
+  },
+  {
+    id: 'evaluations',
+    label: en.skillLabels.evaluations,
+    icon: Gauge,
+    category: 'ai-practice',
+  },
+  {
+    id: 'mcp',
+    label: en.skillLabels.mcp,
+    icon: Plug,
+    category: 'ai-practice',
+  },
+  {
+    id: 'agent-skills',
+    label: en.skillLabels.agentSkills,
+    icon: Blocks,
     category: 'ai-practice',
   },
   {

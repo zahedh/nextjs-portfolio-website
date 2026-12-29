@@ -143,6 +143,7 @@ export const en = {
     jest: 'Jest',
     testingLibrary: 'React Testing Library',
     playwright: 'Playwright',
+    detox: 'Detox',
     vite: 'Vite',
     eSLint: 'ESLint',
     prettier: 'Prettier',
@@ -170,6 +171,9 @@ export const en = {
     promptEngineering: 'Prompt Engineering',
     contextEngineering: 'Context Engineering',
     agentOrchestration: 'Agent Orchestration',
+    evaluations: 'Evaluations',
+    mcp: 'MCP',
+    agentSkills: 'Agent Skills',
 
     // Operating Systems
     macOS: 'macOS',

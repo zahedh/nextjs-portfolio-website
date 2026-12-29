@@ -75,6 +75,7 @@ export const projects: Project[] = [
       'nx',
       'storybook',
       'jest',
+      'detox',
       'prettier',
       'firebase',
       'tailwind',
@@ -278,6 +279,7 @@ export const projects: Project[] = [
       'vercel',
       'prompt-engineering',
       'context-engineering',
+      'evaluations',
       'claude-code',
       'codex',
     ],
@@ -302,6 +304,7 @@ export const projects: Project[] = [
     skills: [
       'context-engineering',
       'prompt-engineering',
+      'evaluations',
       'claude-code',
       'agent-orchestration',
       'codex',
@@ -319,7 +322,7 @@ export const projects: Project[] = [
     summary:
       'A portfolio built in Framer, shaped as a template to deploy again for the next person.',
     startDate: 'Mar 2026',
-    endDate: 'Present',
+    endDate: 'Nov 2026',
     description: [
       'Fonts, colours and content are the parts that change for each person; the layout, components and type scale carry over.',
       'Built in Framer so it can be handed over to someone design-capable, who can make changes themselves without a developer.',
