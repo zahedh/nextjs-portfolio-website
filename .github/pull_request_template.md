@@ -2,6 +2,10 @@
 
 <!-- One or two sentences on what changed and why. -->
 
+## Evidence
+
+<!-- Optional: before and after, when a change is visible. Four images by default, each labelled. -->
+
 ## Type
 
 - [ ] Feature
