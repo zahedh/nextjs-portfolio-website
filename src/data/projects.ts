@@ -75,6 +75,7 @@ export const projects: Project[] = [
       'nx',
       'storybook',
       'jest',
+      'detox',
       'prettier',
       'firebase',
       'tailwind',
@@ -278,6 +279,7 @@ export const projects: Project[] = [
       'vercel',
       'prompt-engineering',
       'context-engineering',
+      'evaluations',
       'claude-code',
       'codex',
     ],
@@ -302,6 +304,7 @@ export const projects: Project[] = [
     skills: [
       'context-engineering',
       'prompt-engineering',
+      'evaluations',
       'claude-code',
       'agent-orchestration',
       'codex',

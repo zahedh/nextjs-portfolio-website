@@ -36,6 +36,8 @@ export const jobExperiences: JobExperience[] = [
       'agile',
       'prompt-engineering',
       'context-engineering',
+      'evaluations',
+      'agent-skills',
       'jira',
       'xcode',
       'android-studio',
