@@ -20,6 +20,7 @@ export const jobExperiences: JobExperience[] = [
       "One of three core code maintainers on SMARTY's React Native app, owning code quality standards and architectural decisions across a 1M+ user ecosystem.",
       "Maintain the team's shared context library, so every developer's AI tools work from the same standards and project knowledge.",
       'Present technical updates and strategy to SMARTY stakeholders on a rotating basis, translating engineering decisions for non-technical audiences.',
+      "Helped interview for a developer role: graded candidates' code, discussed it with them, and gave hiring feedback to the tech lead.",
       'Drive removal of legacy code and modernisation of development standards to improve long-term scalability and maintainability.',
       "Collaborate across SMARTY's multi-company tech stack to ensure seamless integration and alignment between teams.",
       'Liaise directly with clients to clarify requirements, ensuring technical implementation matches business needs within Agile delivery.',
