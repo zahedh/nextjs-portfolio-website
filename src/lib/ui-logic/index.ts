@@ -6,3 +6,4 @@ export * from './contributionsGrid';
 export * from './activeSection';
 export * from './talks';
 export * from './caseStudies';
+export * from './navSections';
