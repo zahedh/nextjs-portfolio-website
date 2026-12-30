@@ -1,6 +1,6 @@
 ## Summary
 
-<!-- One or two sentences on what changed and why. -->
+<!-- Two to four short bullets on what changed and why. -->
 
 ## Evidence
 
