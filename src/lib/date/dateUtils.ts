@@ -17,3 +17,13 @@ export function getYearsOfExperience(
 
   return years;
 }
+
+/** An ISO day as the site writes it: `2026-03-09` becomes `9 Mar 2026`. */
+export function formatDay(isoDay: string): string {
+  return new Date(isoDay).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
