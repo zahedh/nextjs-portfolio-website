@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div className="page-head">
               <ProjectBackLink className="project-back-link">
                 <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
-                {en.projectDisplay.backToProjects}
+                {en.home}
               </ProjectBackLink>
 
               <h1 className="page-title project-page-title">{project.title}</h1>

@@ -58,7 +58,6 @@ export const en = {
   },
 
   caseStudy: {
-    backToCaseStudies: 'Case studies',
     readAriaLabel: 'Read the case study: {{title}}. {{headline}}',
     status: { inProgress: 'In progress', complete: 'Complete' },
     lastUpdated: 'Last updated',
@@ -261,7 +260,6 @@ export const en = {
     visitLive: 'Visit site',
     viewRepo: 'View repo',
     moreSkills: '+{{count}} more',
-    backToProjects: 'All projects',
     sectionBuiltWith: 'Built with',
     nextProjectLabel: 'Next project',
     previousProjectLabel: 'Previous project',

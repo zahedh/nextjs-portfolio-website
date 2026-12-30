@@ -96,7 +96,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   className="project-back-link min-h-11"
                 >
                   <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
-                  {en.caseStudy.backToCaseStudies}
+                  {en.home}
                 </Link>
                 {/* The result is the largest type here, so the title steps
                     down. project-page-title receives the card's title. */}
