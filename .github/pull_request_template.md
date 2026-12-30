@@ -7,7 +7,7 @@
 - Say what the diff can't show: constraints, rejected alternatives, deliberate absences.
 - Leave out measurements unless the number is the change.
 - No verification bullet, no bold lead-ins, no sub-headings, no attribution.
-- Run every checklist item you can before marking the PR ready, and tick it only once it passes. Leave one unticked only if it doesn't apply or needs me, and say which, with the reason after a hyphen.
+- Run every checklist item you can before marking the PR ready, and tick it only once it passes. If one doesn't apply, remove its box, strike it through and say why: `- ~~Item~~ N/A - reason`. Leave a box unticked only if it needs me, with the reason after a hyphen.
 -->
 
 -
