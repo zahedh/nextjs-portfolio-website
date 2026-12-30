@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to Codex and other agents when working with code in this repository. `CLAUDE.md` carries the same rules for Claude Code; change both together.
+This file provides guidance to every agent working with code in this repository. `CLAUDE.md` loads it for Claude Code, so change the rules here.
 
 ## Project Overview
 
