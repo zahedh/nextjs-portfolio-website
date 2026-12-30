@@ -15,6 +15,7 @@ type SkillTileProps = {
 export function SkillTile({ icon: Icon, label, className }: SkillTileProps) {
   const {
     tileRef,
+    tooltipRef,
     mounted,
     tooltipVisible,
     tooltipPos,
@@ -28,6 +29,7 @@ export function SkillTile({ icon: Icon, label, className }: SkillTileProps) {
     createPortal(
       // Visual echo of the tile's own aria-label, so hidden from the tree.
       <div
+        ref={tooltipRef}
         aria-hidden
         className={cn(
           'skill-tile-tooltip',

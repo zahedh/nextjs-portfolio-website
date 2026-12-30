@@ -10,12 +10,15 @@ import { getSkillTileTooltipAnchor } from '@/lib/ui-logic';
 export function useSkillTilePortalTooltip() {
   const [isHovering, setIsHovering] = useState(false);
   const tileRef = useRef<HTMLDivElement>(null);
+  const tooltipRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
   const updateTooltipPosition = useCallback(() => {
     requestAnimationFrame(() => {
-      setTooltipPos(getSkillTileTooltipAnchor(tileRef.current));
+      setTooltipPos(
+        getSkillTileTooltipAnchor(tileRef.current, tooltipRef.current)
+      );
     });
   }, []);
 
@@ -42,6 +45,7 @@ export function useSkillTilePortalTooltip() {
 
   return {
     tileRef,
+    tooltipRef,
     mounted,
     tooltipVisible: isHovering,
     tooltipPos,
