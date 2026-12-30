@@ -1,34 +1,33 @@
 'use client';
 
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { en } from '@/language';
 import { ThemeSwitch } from '@/components/ui/buttons';
 import { useActiveSection } from '@/hooks/useActiveSection';
-import { getNavSections } from '@/lib/ui-logic';
 import { MobileMenu } from './MobileMenu';
 
-/**
- * Props for {@link Navbar}.
- *
- * - `hasCaseStudies` - whether the menu links to Case Studies. Passed down
- *   because only the server knows which studies this build may show.
- */
-interface NavbarProps {
-  hasCaseStudies: boolean;
-}
+const SECTIONS = [
+  { id: 'home', label: en.home },
+  { id: 'projects', label: en.projects },
+  { id: 'case-studies', label: en.caseStudies },
+  { id: 'experience', label: en.experience },
+  { id: 'speaking', label: en.speaking },
+  { id: 'about', label: en.about },
+  { id: 'contact', label: en.contact },
+] as const;
 
-/** Top navigation bar for the site's sections. Accepts {@link NavbarProps}. */
-export function Navbar({ hasCaseStudies }: NavbarProps) {
-  const sections = getNavSections(hasCaseStudies);
-  const sectionIds = useMemo(() => sections.map(({ id }) => id), [sections]);
+const SECTION_IDS = SECTIONS.map((section) => section.id);
+
+/** Responsive top navigation bar for primary site links. */
+export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === '/';
   // Before the first section reaches the line the reader is in the hero.
-  const [active, pinSection] = useActiveSection(sectionIds, isHome);
+  const [active, pinSection] = useActiveSection(SECTION_IDS, isHome);
   const currentSection = isHome ? (active ?? 'home') : null;
-  const links = sections.map(({ id, label }) => ({
+  const links = SECTIONS.map(({ id, label }) => ({
     id,
     label,
     href: id === 'home' ? '/' : isHome ? `#${id}` : `/#${id}`,

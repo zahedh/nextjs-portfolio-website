@@ -3,7 +3,6 @@ export const en = {
   // Navigation Labels
   home: 'Home',
   about: 'About',
-  skills: 'Skills',
   projects: 'Projects',
   caseStudies: 'Case Studies',
   experience: 'Experience',

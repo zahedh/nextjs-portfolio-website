@@ -64,7 +64,7 @@ Top-level `hooks/`, `types/` and `data/`, and copy in `language/` rather than `l
 3. `app/(dashboard)/page.tsx` renders its sections from `components/ui/sections`: Hero, Contributions, Skills, Projects, Case Studies, Experience, Speaking and About. Each reads its content from `data/` and its copy from `language/`, and calls `lib/` for anything computed. The page is built statically.
 4. Contributions is the one section that loads in the browser. It requests `/api/contributions?year=`, whose route calls `lib/api/githubApi.ts`. That queries GitHub's GraphQL API with `GITHUB_TOKEN` and caches the answer for a day. Without the token, or when GitHub fails, the section shows its error state.
 5. A project card links to `/projects/[slug]`, which is generated at build time for every project in `data/projects.ts`. Opening one from its card morphs the card into the page through `lib/viewTransition.ts`.
-6. A case study in `data/caseStudies.ts` works the same way at `/case-studies/[slug]`, once it is `published`. Until then the live build leaves out its page, its card, its sitemap entry and the Case Studies menu link, while local runs and Vercel previews show them. `getVisibleCaseStudies` in `lib/ui-logic` decides, at build time.
+6. A case study in `data/caseStudies.ts` works the same way at `/case-studies/[slug]`. One that isn't `published` has no card, page or sitemap entry on the live site, though local runs and Vercel previews show it. `getVisibleCaseStudies` in `lib/ui-logic` decides, at build time.
 
 ## What lint enforces
 
