@@ -11,7 +11,10 @@ import { Project, ProjectFilter } from '@/types/project';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { measureContentHeight } from '@/hooks/utilityHooks';
-import { rememberProjectsQuery } from '@/components/ui/cards/ProjectStep';
+import {
+  consumeProjectReturn,
+  rememberProjectsQuery,
+} from '@/components/ui/cards/ProjectStep';
 
 /**
  * The filter controls, each carrying its category's glyph. Ordered by depth of
@@ -40,7 +43,7 @@ interface ProjectGridProps {
   onToggleShowAll: () => void;
   /** Names the set on show; a new name mounts a fresh grid. */
   setKey: string;
-  /** Whether the set on show settles in, which only a filter press asks for. */
+  /** Whether a new set settles in: after a filter press or a return from a project. */
   settle: boolean;
 }
 
@@ -207,8 +210,8 @@ function isProjectFilter(value: string | null): value is ProjectFilter {
 export function ProjectsSection() {
   const [selectedType, setSelectedType] = useState<ProjectFilter>('All');
   const [showAll, setShowAll] = useState(false);
-  // Only a filter press settles the cards in. A fresh load and a return from a
-  // project page both show the set already in place.
+  // A filter press or a return from a project page settles the cards in; the
+  // first paint of a fresh load shows the set as it already was.
   const [settle, setSettle] = useState(false);
 
   // Both the filter and the expansion live in the URL, so returning from a
@@ -229,6 +232,9 @@ export function ProjectsSection() {
     if (isProjectFilter(filter)) setSelectedType(filter);
     setShowAll(params.get(EXPANDED_PARAM) === '1');
     rememberProjectsQuery(window.location.search);
+    // Same commit as the restore, so the cards settle in before first paint
+    // rather than appearing and then moving.
+    if (consumeProjectReturn()) setSettle(true);
   }, []);
 
   const writeUrl = (filter: ProjectFilter, expanded: boolean) => {
