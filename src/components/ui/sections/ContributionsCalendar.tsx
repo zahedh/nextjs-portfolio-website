@@ -34,7 +34,7 @@ export function ContributionsCalendar({
   pending = false,
 }: ContributionsCalendarProps) {
   const { weeks, months } = buildContributionGrid(activities);
-  const { tooltip, handleMouseOver, handleMouseLeave } =
+  const { tooltip, tooltipRef, position, handleMouseOver, handleMouseLeave } =
     useContributionTooltip();
   const { ref: scrollRef, edges } = useScrollEdges<HTMLDivElement>();
 
@@ -130,10 +130,11 @@ export function ContributionsCalendar({
         typeof document !== 'undefined' &&
         createPortal(
           <div
+            ref={tooltipRef}
             className="animate-in fade-in zoom-in-95 pointer-events-none fixed z-50 duration-150"
             style={{
-              left: `${tooltip.x}px`,
-              top: `${tooltip.y}px`,
+              left: position?.x,
+              top: position?.y,
               transform: 'translate(-50%, -100%)',
             }}
           >
@@ -145,7 +146,14 @@ export function ContributionsCalendar({
                 {formatTooltipDate(tooltip.date)}
               </div>
             </div>
-            <div className="contributions-tooltip-arrow" />
+            <div
+              className="contributions-tooltip-arrow"
+              style={{
+                left: position
+                  ? `calc(50% + ${position.arrowOffset}px)`
+                  : undefined,
+              }}
+            />
           </div>,
           document.body
         )}

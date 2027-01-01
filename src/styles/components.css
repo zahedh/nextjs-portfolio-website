@@ -981,8 +981,10 @@
   .contributions-tooltip-box {
     @apply bg-inverse rounded-lg px-3 py-2 text-white shadow-xl backdrop-blur-sm dark:text-neutral-900;
   }
+  /* Its left is set inline, and it glides with the box so it stays on the day. */
   .contributions-tooltip-arrow {
-    @apply bg-inverse absolute -bottom-1 left-1/2 z-[-1] h-2 w-2 -translate-x-1/2 rotate-45;
+    @apply bg-inverse absolute -bottom-1 z-[-1] h-2 w-2 -translate-x-1/2 rotate-45;
+    transition: left 150ms;
   }
 
   /* Every button and pill gives a little under the press and springs back, so

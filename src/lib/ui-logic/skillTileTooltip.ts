@@ -1,21 +1,7 @@
+import { getTooltipCentre } from './tooltipPosition';
+
 /** Vertical gap (px) between the tooltip's bottom edge and the tile's top. */
 export const SKILL_TILE_TOOLTIP_GAP_PX = 4;
-
-/** Smallest gap (px) kept between the tooltip and either side of the viewport. */
-export const SKILL_TILE_TOOLTIP_EDGE_PX = 8;
-
-/**
- * The tooltip's horizontal centre: the tile's own centre, moved inwards only as
- * far as it takes to keep the whole label on screen.
- */
-export function getSkillTileTooltipCentre(
-  tileCentre: number,
-  tooltipWidth: number,
-  viewportWidth: number
-): number {
-  const inset = SKILL_TILE_TOOLTIP_EDGE_PX + tooltipWidth / 2;
-  return Math.max(inset, Math.min(tileCentre, viewportWidth - inset));
-}
 
 /**
  * Anchor point for a fixed tooltip above a tile: the top edge of the tile, and
@@ -33,7 +19,7 @@ export function getSkillTileTooltipAnchor(
   }
   const rect = tile.getBoundingClientRect();
   return {
-    x: getSkillTileTooltipCentre(
+    x: getTooltipCentre(
       rect.left + rect.width / 2,
       tooltip.offsetWidth,
       document.documentElement.clientWidth
