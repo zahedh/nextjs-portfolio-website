@@ -1,11 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { en } from '@/language';
+import {
+  ContributionTooltipPosition,
+  getContributionTooltipPosition,
+} from '@/lib/ui-logic';
 
 export type TooltipData = {
   count: number;
   date: string;
-  x: number;
-  y: number;
+  /** The day's horizontal centre and top edge, in the viewport. */
+  day: { centre: number; top: number };
 };
 
 /** A calendar day reads as UTC midnight, so it is printed in UTC to stay that day. */
@@ -41,10 +45,32 @@ export function getContributionText(
 
 /**
  * Manages the contribution tooltip. One delegated handler on the grid rather
- * than a listener per cell — the day is read off the cell's own dataset.
+ * than a listener per cell — the day is read off the cell's own dataset. The
+ * tooltip is measured through `tooltipRef` once its text is in, and has no
+ * `position` until then.
  */
 export function useContributionTooltip() {
   const [tooltip, setTooltip] = useState<TooltipData | null>(null);
+  const [position, setPosition] = useState<ContributionTooltipPosition | null>(
+    null
+  );
+  const tooltipRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const element = tooltipRef.current;
+    if (!tooltip || !element) {
+      // A stale position would make the next tooltip slide in from the last.
+      setPosition(null);
+      return;
+    }
+    setPosition(
+      getContributionTooltipPosition(
+        tooltip.day,
+        { width: element.offsetWidth, height: element.offsetHeight },
+        document.documentElement.clientWidth
+      )
+    );
+  }, [tooltip]);
 
   useEffect(() => {
     const dismiss = () => setTooltip(null);
@@ -62,8 +88,7 @@ export function useContributionTooltip() {
     setTooltip({
       count: Number(cell.dataset.count),
       date: cell.dataset.date as string,
-      x: rect.left + rect.width / 2,
-      y: rect.top - 10,
+      day: { centre: rect.left + rect.width / 2, top: rect.top },
     });
   };
 
@@ -73,6 +98,8 @@ export function useContributionTooltip() {
 
   return {
     tooltip,
+    tooltipRef,
+    position,
     handleMouseOver,
     handleMouseLeave,
   };
