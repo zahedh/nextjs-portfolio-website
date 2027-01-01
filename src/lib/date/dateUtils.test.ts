@@ -1,4 +1,4 @@
-import { getYearsOfExperience } from './dateUtils';
+import { formatDay, getYearsOfExperience } from './dateUtils';
 
 describe('dateUtils', () => {
   describe('getYearsOfExperience', () => {
@@ -97,6 +97,12 @@ describe('dateUtils', () => {
 
       // Then
       expect(result).toBe(5); // May 2020 to March 2026 is 5 complete years
+    });
+  });
+
+  describe('formatDay', () => {
+    it('GIVEN an ISO day WHEN formatted THEN it reads as the site writes dates', () => {
+      expect(formatDay('2026-03-09')).toBe('9 Mar 2026');
     });
   });
 });

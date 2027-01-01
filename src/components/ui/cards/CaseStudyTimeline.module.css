@@ -1,0 +1,14 @@
+/* Each stop draws the segment leaving it, so the one into an upcoming stop can
+   be dashed on its own. */
+.stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 17px;
+  /* Reaches the next stop's dot: the list's gap plus that dot's top offset. */
+  bottom: calc(-1 * (var(--spacing-stack) + 0.1875rem));
+  border-left: 2px solid var(--color-neutral-500);
+}
+.stop:has(+ .upcoming)::after {
+  border-left-style: dashed;
+}

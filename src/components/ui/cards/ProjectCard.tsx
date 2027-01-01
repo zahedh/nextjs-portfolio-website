@@ -1,17 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useRef } from 'react';
 import { en } from '@/language';
 import { getProjectCardSummary, isProjectActive } from '@/lib/ui-logic';
 import { ProjectCategoryMarks } from '@/components/ui/cards/ProjectCategoryMarks';
 import { cn } from '@/lib/utils';
-import {
-  canMorph,
-  morphInto,
-  PROJECT_TITLE_SELECTOR,
-} from '@/lib/viewTransition';
+import { useTitleMorph } from '@/hooks/useTitleMorph';
 import { Project } from '@/types/project';
 
 interface ProjectCardProps {
@@ -24,33 +18,7 @@ interface ProjectCardProps {
 export function ProjectCard({ project, variant, className }: ProjectCardProps) {
   const href = `/projects/${project.slug}`;
   const excerpt = getProjectCardSummary(project);
-  const router = useRouter();
-  const titleRef = useRef<HTMLSpanElement>(null);
-
-  /**
-   * Carries the card's title into the page's heading. Every reason not to —
-   * a modified click that wants a new tab, a browser without the API, a reader
-   * who asked for less motion — falls through to the link's own navigation, so
-   * the card behaves as a link first and animates second.
-   */
-  const openProject = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (
-      event.defaultPrevented ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      !titleRef.current ||
-      !canMorph()
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    morphInto(titleRef.current, PROJECT_TITLE_SELECTOR, () =>
-      router.push(href)
-    );
-  };
+  const { titleRef, openPage } = useTitleMorph(href);
   const label = [`${en.projectCard.viewProject}: ${project.title}`]
     .concat(project.categories.length ? project.categories.join(', ') : [])
     .join('. ');
@@ -61,7 +29,7 @@ export function ProjectCard({ project, variant, className }: ProjectCardProps) {
         href={href}
         className={cn('project-card-compact', className)}
         aria-label={label}
-        onClick={openProject}
+        onClick={openPage}
       >
         <ProjectCategoryMarks
           project={project}
@@ -107,7 +75,7 @@ export function ProjectCard({ project, variant, className }: ProjectCardProps) {
       href={href}
       className={cn('project-card-feature', className)}
       aria-label={label}
-      onClick={openProject}
+      onClick={openPage}
     >
       <span className="project-card-cover cover-ramp" aria-hidden>
         <ProjectCategoryMarks

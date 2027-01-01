@@ -2,6 +2,7 @@ import {
   HeroSection,
   SkillsSection,
   ProjectsSection,
+  CaseStudiesSection,
   AboutSection,
   ExperienceSection,
   SpeakingSection,
@@ -22,6 +23,7 @@ export default function Home() {
       <ContributionsSection years={getContributionYears()} />
       <SkillsSection />
       <ProjectsSection />
+      <CaseStudiesSection />
       <ExperienceSection />
       <SpeakingSection />
       <AboutSection />

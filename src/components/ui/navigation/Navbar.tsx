@@ -10,8 +10,8 @@ import { MobileMenu } from './MobileMenu';
 
 const SECTIONS = [
   { id: 'home', label: en.home },
-  { id: 'skills', label: en.skills },
   { id: 'projects', label: en.projects },
+  { id: 'case-studies', label: en.caseStudies },
   { id: 'experience', label: en.experience },
   { id: 'speaking', label: en.speaking },
   { id: 'about', label: en.about },

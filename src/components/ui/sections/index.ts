@@ -2,6 +2,7 @@ export { Section } from './Section';
 export { HeroSection } from './HeroSection';
 export { SkillsSection } from './SkillsSection';
 export { ProjectsSection } from './ProjectsSection';
+export { CaseStudiesSection } from './CaseStudiesSection';
 export { AboutSection } from './AboutSection';
 export { ExperienceSection } from './ExperienceSection';
 export { ContributionsSection } from './ContributionsSection';

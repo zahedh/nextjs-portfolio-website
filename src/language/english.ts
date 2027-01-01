@@ -3,8 +3,8 @@ export const en = {
   // Navigation Labels
   home: 'Home',
   about: 'About',
-  skills: 'Skills',
   projects: 'Projects',
+  caseStudies: 'Case Studies',
   experience: 'Experience',
   speaking: 'Speaking',
   contact: 'Contact',
@@ -40,6 +40,7 @@ export const en = {
   sectionHeaders: {
     skills: 'What I Work Best With',
     projects: "What I've Worked On",
+    caseStudies: 'Case Studies',
     about: 'A Bit About Me',
     experience: "Where I've Worked",
     speaking: "Where I've Spoken",
@@ -54,6 +55,19 @@ export const en = {
     primaryButton: 'See the work',
     secondaryButton: 'Download CV',
     downloadCvAriaLabel: 'Download CV (PDF)',
+  },
+
+  caseStudy: {
+    readAriaLabel: 'Read the case study: {{title}}. {{headline}}',
+    status: { inProgress: 'In progress', complete: 'Complete' },
+    lastUpdated: 'Last updated',
+    countsAriaLabel: '{{total}} dots. {{groups}}.',
+    timelineHeading: 'How I got there',
+    constraintsHeading: 'Constraints',
+    limitsHeading: "What this doesn't prove",
+    skillsHeading: 'What I used',
+    tools: 'Tools',
+    practices: 'AI practices',
   },
 
   aboutSection: {
@@ -247,7 +261,6 @@ export const en = {
     visitLive: 'Visit site',
     viewRepo: 'View repo',
     moreSkills: '+{{count}} more',
-    backToProjects: 'All projects',
     sectionBuiltWith: 'Built with',
     nextProjectLabel: 'Next project',
     previousProjectLabel: 'Previous project',
