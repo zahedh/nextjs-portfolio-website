@@ -34,6 +34,9 @@ const PROJECT_FILTERS: { value: ProjectFilter; label: string }[] = [
     rectangle at every width without counting columns at runtime. */
 const INITIAL_COMPACT_COUNT = 4;
 
+/** The feature card and the compact cards drawn before the overflow control. */
+const INITIAL_CARD_COUNT = INITIAL_COMPACT_COUNT + 1;
+
 /** Matches .projects-grid-reveal's duration, plus a margin. */
 const REVEAL_MS = 560;
 
@@ -43,8 +46,8 @@ interface ProjectGridProps {
   onToggleShowAll: () => void;
   /** Names the set on show; a new name mounts a fresh grid. */
   setKey: string;
-  /** Whether a new set settles in: after a filter press or a return from a project. */
-  settle: boolean;
+  /** How many cards settle in, counted from the first. */
+  settleCount: number;
 }
 
 /** Presents the filtered projects as one feature card followed by compact cards. */
@@ -53,7 +56,7 @@ function ProjectGrid({
   showAll,
   onToggleShowAll,
   setKey,
-  settle,
+  settleCount,
 }: ProjectGridProps) {
   const [featureProject, ...compactProjects] = projects;
   const hasOverflow = compactProjects.length > INITIAL_COMPACT_COUNT;
@@ -92,6 +95,9 @@ function ProjectGrid({
     observer.observe(grid);
     return () => observer.disconnect();
   }, [showAll, holdingRows, projects]);
+
+  const settleIndex = (index: number) =>
+    index < settleCount ? index : undefined;
 
   const revealRef = useRef<HTMLDivElement>(null);
   const releaseTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -152,20 +158,22 @@ function ProjectGrid({
         {/* Keyed by the set, so a filter press mounts every card afresh and
             a card common to both sets settles in with the rest rather than
             standing still among them. */}
-        <div
-          ref={gridRef}
-          key={setKey}
-          className={cn('projects-grid', settle && 'projects-grid-settle')}
-        >
+        <div ref={gridRef} key={setKey} className="projects-grid">
           <ProjectCard
             project={featureProject}
             variant="feature"
+            settleIndex={settleIndex(0)}
             className={cn(
               compactProjects.length > 0 && 'project-card-feature-spanning'
             )}
           />
-          {visibleProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} variant="compact" />
+          {visibleProjects.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              variant="compact"
+              settleIndex={settleIndex(index + 1)}
+            />
           ))}
         </div>
       </div>
@@ -210,9 +218,9 @@ function isProjectFilter(value: string | null): value is ProjectFilter {
 export function ProjectsSection() {
   const [selectedType, setSelectedType] = useState<ProjectFilter>('All');
   const [showAll, setShowAll] = useState(false);
-  // A filter press or a return from a project page settles the cards in; the
-  // first paint of a fresh load shows the set as it already was.
-  const [settle, setSettle] = useState(false);
+  // A filter press or a return from a project page settles every card on show;
+  // the first paint of a fresh load shows the set as it already was.
+  const [settleCount, setSettleCount] = useState(0);
 
   // Both the filter and the expansion live in the URL, so returning from a
   // project page lands the reader on the set of cards they left. The expansion
@@ -234,7 +242,7 @@ export function ProjectsSection() {
     rememberProjectsQuery(window.location.search);
     // Same commit as the restore, so the cards settle in before first paint
     // rather than appearing and then moving.
-    if (consumeProjectReturn()) setSettle(true);
+    if (consumeProjectReturn()) setSettleCount(Infinity);
   }, []);
 
   const writeUrl = (filter: ProjectFilter, expanded: boolean) => {
@@ -252,13 +260,15 @@ export function ProjectsSection() {
   const chooseFilter = (value: ProjectFilter) => {
     setSelectedType(value);
     setShowAll(false);
-    setSettle(true);
+    setSettleCount(Infinity);
     writeUrl(value, false);
   };
 
   const toggleShowAll = () => {
     const expanded = !showAll;
     setShowAll(expanded);
+    // The height wipes these rows in, so they must not settle as they mount.
+    setSettleCount((count) => Math.min(count, INITIAL_CARD_COUNT));
     writeUrl(selectedType, expanded);
   };
   const filteredProjects = useMemo(
@@ -301,7 +311,7 @@ export function ProjectsSection() {
         showAll={showAll}
         onToggleShowAll={toggleShowAll}
         setKey={selectedType}
-        settle={settle}
+        settleCount={settleCount}
       />
     </Section>
   );
