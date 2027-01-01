@@ -14,14 +14,32 @@ import {
 } from '@/lib/viewTransition';
 import { Project } from '@/types/project';
 
+/**
+ * Props for {@link ProjectCard}.
+ *
+ * - `project` - the project the card links to.
+ * - `variant` - the large lead card, or one of the small ones beside it.
+ * - `settleIndex` - the card's place in the entrance. Without it, the card is
+ *   simply there.
+ */
 interface ProjectCardProps {
   project: Project;
   variant: 'feature' | 'compact';
   className?: string;
+  settleIndex?: number;
 }
 
 /** Links to a project's own page from either a feature or compact card. */
-export function ProjectCard({ project, variant, className }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  variant,
+  className,
+  settleIndex,
+}: ProjectCardProps) {
+  const settles = settleIndex !== undefined;
+  const settleStyle = settles
+    ? ({ '--settle-index': settleIndex } as React.CSSProperties)
+    : undefined;
   const href = `/projects/${project.slug}`;
   const excerpt = getProjectCardSummary(project);
   const router = useRouter();
@@ -59,7 +77,12 @@ export function ProjectCard({ project, variant, className }: ProjectCardProps) {
     return (
       <Link
         href={href}
-        className={cn('project-card-compact', className)}
+        className={cn(
+          'project-card-compact',
+          settles && 'project-card-settle',
+          className
+        )}
+        style={settleStyle}
         aria-label={label}
         onClick={openProject}
       >
@@ -105,7 +128,12 @@ export function ProjectCard({ project, variant, className }: ProjectCardProps) {
   return (
     <Link
       href={href}
-      className={cn('project-card-feature', className)}
+      className={cn(
+        'project-card-feature',
+        settles && 'project-card-settle',
+        className
+      )}
+      style={settleStyle}
       aria-label={label}
       onClick={openProject}
     >
