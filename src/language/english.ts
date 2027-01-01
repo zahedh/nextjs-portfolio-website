@@ -272,7 +272,7 @@ export const en = {
 
   jobDisplay: {
     statusCurrent: 'Current',
-    toNow: '– Now',
+    now: 'Now',
     stackLabel: 'Built with',
     showDetails: 'Show details',
     hideDetails: 'Hide details',

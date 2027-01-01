@@ -6,7 +6,6 @@ import { JobStack } from '@/components/ui/cards/JobStack';
 import { startYear } from '@/lib/date';
 import { isJobActive } from '@/data/experience';
 import { cn } from '@/lib/utils';
-import { en } from '@/language';
 import { JobExperience } from '@/types/experience';
 
 /**
@@ -41,12 +40,6 @@ export function ExperienceRow({ job, duration }: ExperienceRowProps) {
           className={cn('experience-dot', active && 'experience-dot-active')}
         />
         {startYear(job.startDate)}
-        {active && (
-          <>
-            {' '}
-            <span className="whitespace-nowrap">{en.jobDisplay.toNow}</span>
-          </>
-        )}
         <span
           className={cn(
             'experience-duration',
