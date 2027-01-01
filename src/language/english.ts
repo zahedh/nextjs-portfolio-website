@@ -272,6 +272,8 @@ export const en = {
 
   jobDisplay: {
     statusCurrent: 'Current',
+    // The no-break space keeps the dash with "Now" when the label wraps.
+    yearToNow: '{{year}} –\u00a0Now',
     stackLabel: 'Built with',
     showDetails: 'Show details',
     hideDetails: 'Hide details',

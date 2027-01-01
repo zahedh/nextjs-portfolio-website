@@ -6,6 +6,7 @@ import { JobStack } from '@/components/ui/cards/JobStack';
 import { startYear } from '@/lib/date';
 import { isJobActive } from '@/data/experience';
 import { cn } from '@/lib/utils';
+import { en } from '@/language';
 import { JobExperience } from '@/types/experience';
 
 /**
@@ -29,6 +30,7 @@ interface ExperienceRowProps {
 export function ExperienceRow({ job, duration }: ExperienceRowProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const active = isJobActive(job);
+  const year = startYear(job.startDate);
 
   return (
     <div className="experience-rail-row">
@@ -39,7 +41,7 @@ export function ExperienceRow({ job, duration }: ExperienceRowProps) {
           aria-hidden="true"
           className={cn('experience-dot', active && 'experience-dot-active')}
         />
-        {startYear(job.startDate)}
+        {active ? en.jobDisplay.yearToNow.replace('{{year}}', year) : year}
         <span
           className={cn(
             'experience-duration',

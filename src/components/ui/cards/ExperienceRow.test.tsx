@@ -23,4 +23,25 @@ describe('ExperienceRow', () => {
 
     expect(screen.getByText('5m')).toBeInTheDocument();
   });
+
+  it('GIVEN an ongoing role, WHEN rendered, THEN its year runs from the start date to now', () => {
+    const job = { ...jobExperiences[0], startDate: 'Jul 2026' };
+
+    render(<ExperienceRow job={job} duration="5m" />);
+
+    expect(screen.getByText('2026 – Now')).toBeInTheDocument();
+  });
+
+  it('GIVEN a past role, WHEN rendered, THEN only its start year is shown', () => {
+    const job = {
+      ...jobExperiences[0],
+      startDate: 'Mar 2023',
+      endDate: 'Jul 2026',
+    };
+
+    render(<ExperienceRow job={job} duration="3y 5m" />);
+
+    expect(screen.getByText('2023')).toBeInTheDocument();
+    expect(screen.queryByText(/Now/)).not.toBeInTheDocument();
+  });
 });
