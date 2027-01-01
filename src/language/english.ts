@@ -214,6 +214,7 @@ export const en = {
     contributions: 'contributions',
     contributionsSingular: 'contribution',
     noContributions: 'No contributions',
+    dayToCome: 'Still to come',
     scrollEarlier: 'Scroll to earlier weeks',
     scrollLater: 'Scroll to later weeks',
   },

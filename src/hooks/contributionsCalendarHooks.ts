@@ -20,9 +20,21 @@ export function formatTooltipDate(dateString: string): string {
   });
 }
 
-/** Get contribution text with proper singular/plural handling */
-export function getContributionText(count: number): string {
-  if (count === 0) return en.contributionsCalendar.noContributions;
+/**
+ * What a day's tooltip says: its count, or that the day is still to come. Today
+ * is read in UTC, as the calendar's own days are, and a counted day always
+ * shows its count, since a visitor's day can start before the UTC one.
+ */
+export function getContributionText(
+  count: number,
+  date: string,
+  now: Date = new Date()
+): string {
+  if (count === 0) {
+    return date > now.toISOString().slice(0, 10)
+      ? en.contributionsCalendar.dayToCome
+      : en.contributionsCalendar.noContributions;
+  }
   if (count === 1) return `1 ${en.contributionsCalendar.contributionsSingular}`;
   return `${count} ${en.contributionsCalendar.contributions}`;
 }

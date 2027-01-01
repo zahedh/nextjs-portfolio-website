@@ -65,4 +65,17 @@ describe('ContributionsSection', () => {
       await screen.findByRole('img', { name: '7 contributions in 2026' })
     ).toBeVisible();
   });
+
+  it('GIVEN New Year’s Day, WHEN hovering the day after, THEN it is still to come', async () => {
+    jest
+      .useFakeTimers({ advanceTimers: true })
+      .setSystemTime(new Date('2027-01-01T12:00:00Z'));
+    const { container } = render(<ContributionsSection years={years} />);
+    await screen.findByRole('img', { name: '0 contributions in 2027' });
+
+    fireEvent.mouseOver(container.querySelector('[data-date="2027-01-02"]')!);
+
+    expect(screen.getByText('Still to come')).toBeVisible();
+    expect(screen.queryByText('No contributions')).not.toBeInTheDocument();
+  });
 });
