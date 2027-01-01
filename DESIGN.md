@@ -65,7 +65,7 @@ Three ideas make it recognisable:
 ## Motion
 
 - **What moves** - the rocket and the soft orbs behind the hero, hover and press feedback, details opening, and content settling in after a filter or a change of project.
-- **What doesn't** - sections don't animate in on scroll, and text never waits for an animation to be readable.
+- **What doesn't** - sections don't animate in on scroll, going back from a project shows the cards already in place, and text never waits for an animation to be readable.
 - **Timing** - feedback is quick. Opening a role and revealing more projects share one slower pace, so they read as the same gesture.
 - **Continuity** - a project card's title travels to become the heading of its page.
 - **Reduced motion** - drifting stops, and movement becomes a short fade or an instant change. The rocket still responds, without flying. The photo carousel starts paused, with play available.
