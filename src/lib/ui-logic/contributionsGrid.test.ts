@@ -1,5 +1,9 @@
 import { ActivityCalendarData } from '@/types/github';
-import { buildContributionGrid, buildEmptyYear } from './contributionsGrid';
+import {
+  buildContributionGrid,
+  buildEmptyYear,
+  getContributionYears,
+} from './contributionsGrid';
 
 /** Builds one activity per day across an inclusive ISO date range. */
 function daysBetween(startIso: string, endIso: string): ActivityCalendarData[] {
@@ -59,6 +63,27 @@ describe('buildContributionGrid', () => {
 
   it('GIVEN no activities WHEN building THEN the grid is empty rather than throwing', () => {
     expect(buildContributionGrid([])).toEqual({ weeks: [], months: [] });
+  });
+});
+
+describe('getContributionYears', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('GIVEN New Year’s Eve, WHEN the clock passes midnight, THEN the years move on by one', () => {
+    jest.useFakeTimers().setSystemTime(new Date(2026, 11, 31, 23, 59, 59));
+    expect(getContributionYears()).toEqual([2026, 2025, 2024]);
+
+    jest.advanceTimersByTime(1000);
+
+    expect(getContributionYears()).toEqual([2027, 2026, 2025]);
+  });
+
+  it('GIVEN the year after next, WHEN read, THEN the years follow without an edit', () => {
+    jest.useFakeTimers().setSystemTime(new Date(2029, 5, 15));
+
+    expect(getContributionYears()).toEqual([2029, 2028, 2027]);
   });
 });
 
