@@ -29,7 +29,7 @@ describe('ExperienceRow', () => {
 
     render(<ExperienceRow job={job} duration="5m" />);
 
-    expect(screen.getByText('2026 – Now')).toBeInTheDocument();
+    expect(screen.getByText('2026')).toHaveTextContent('2026 – Now');
   });
 
   it('GIVEN a past role, WHEN rendered, THEN only its start year is shown', () => {

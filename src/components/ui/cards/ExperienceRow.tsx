@@ -30,7 +30,6 @@ interface ExperienceRowProps {
 export function ExperienceRow({ job, duration }: ExperienceRowProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const active = isJobActive(job);
-  const year = startYear(job.startDate);
 
   return (
     <div className="experience-rail-row">
@@ -41,7 +40,13 @@ export function ExperienceRow({ job, duration }: ExperienceRowProps) {
           aria-hidden="true"
           className={cn('experience-dot', active && 'experience-dot-active')}
         />
-        {active ? en.jobDisplay.yearToNow.replace('{{year}}', year) : year}
+        {startYear(job.startDate)}
+        {active && (
+          <>
+            {' '}
+            <span className="whitespace-nowrap">{en.jobDisplay.toNow}</span>
+          </>
+        )}
         <span
           className={cn(
             'experience-duration',
