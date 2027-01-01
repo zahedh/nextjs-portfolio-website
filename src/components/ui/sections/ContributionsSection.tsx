@@ -11,22 +11,20 @@ import { ContributionsCalendar } from './ContributionsCalendar';
 /**
  * Props for {@link ContributionsSection}.
  *
- * - `currentYear` - the newest year on offer, read by the server parent so the
- *   prerendered pills and the browser agree on it.
+ * - `years` - the years on offer, newest first. The calendar opens on the first.
+ *   Worked out by the server parent so the prerendered pills and the browser
+ *   agree on them.
  */
 interface ContributionsSectionProps {
-  currentYear: number;
+  years: number[];
 }
 
 /**
  * The activity band under the hero: a year's total, its pills, and the year.
  * Accepts {@link ContributionsSectionProps}.
  */
-export function ContributionsSection({
-  currentYear,
-}: ContributionsSectionProps) {
-  const previousYear = currentYear - 1;
-  const [selectedYear, setSelectedYear] = useState(currentYear);
+export function ContributionsSection({ years }: ContributionsSectionProps) {
+  const [selectedYear, setSelectedYear] = useState(years[0]);
   const [activities, setActivities] = useState<ActivityCalendarData[]>([]);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -97,7 +95,7 @@ export function ContributionsSection({
     };
   }, [selectedYear, fetchYear]);
 
-  /** Warm the other year before the press lands. */
+  /** Warm another year before the press lands. */
   const prefetch = (year: number) => {
     fetchYear(year).catch(() => {});
   };
@@ -129,7 +127,7 @@ export function ContributionsSection({
             </span>
           </div>
           <div className="contrib-years">
-            {[currentYear, previousYear].map((year) => (
+            {years.map((year) => (
               <PrimaryButton
                 key={year}
                 onClick={() => setSelectedYear(year)}

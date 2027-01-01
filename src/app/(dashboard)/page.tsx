@@ -8,6 +8,7 @@ import {
   ContributionsSection,
 } from '@/components/ui/sections';
 import { getYearsOfExperience } from '@/lib/date';
+import { getContributionYears } from '@/lib/ui-logic';
 
 /**
  * The home page. Anything that depends on today's date is read here, on the
@@ -18,7 +19,7 @@ export default function Home() {
   return (
     <div className="screen-parent">
       <HeroSection yearsOfExperience={getYearsOfExperience()} />
-      <ContributionsSection currentYear={new Date().getFullYear()} />
+      <ContributionsSection years={getContributionYears()} />
       <SkillsSection />
       <ProjectsSection />
       <ExperienceSection />

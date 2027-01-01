@@ -58,7 +58,7 @@ Top-level `hooks/`, `types/` and `data/`, and copy in `language/` rather than `l
 
 ## A page request
 
-1. `app/layout.tsx` renders `<html>`, applies the font variables, and runs an inline script that sets the `dark` class before first paint, so the theme never flashes.
+1. `app/layout.tsx` renders `<html>`, applies the font variables, and runs an inline script that sets the `dark` class before first paint, so the theme never flashes. It also sets every page to refresh itself hourly, so dates stay right without a deploy.
 2. `app/(dashboard)/layout.tsx` adds the header and footer.
 3. `app/(dashboard)/page.tsx` renders six sections from `components/ui/sections`: Hero, Contributions, Skills, Projects, Experience and About. Each reads its content from `data/` and its copy from `language/`, and calls `lib/` for anything computed. The page is built statically.
 4. Contributions is the one section that loads in the browser. It requests `/api/contributions?year=`, whose route calls `lib/api/githubApi.ts`. That queries GitHub's GraphQL API with `GITHUB_TOKEN` and caches the answer for a day. Without the token, or when GitHub fails, the section shows its error state.

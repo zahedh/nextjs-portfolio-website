@@ -139,7 +139,7 @@ export function ContributionsCalendar({
           >
             <div className="contributions-tooltip-box">
               <div className="text-body-sm font-semibold whitespace-nowrap">
-                {getContributionText(tooltip.count)}
+                {getContributionText(tooltip.count, tooltip.date)}
               </div>
               <div className="text-caption whitespace-nowrap opacity-75">
                 {formatTooltipDate(tooltip.date)}

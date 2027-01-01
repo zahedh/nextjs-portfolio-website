@@ -42,6 +42,17 @@ function parseUtcDate(isoDate: string): Date {
   return new Date(Date.UTC(year, month - 1, day));
 }
 
+/** How many years the calendar offers, counting the current one. */
+const YEARS_SHOWN = 3;
+
+/** The years the calendar offers, newest first, counted back from today. */
+export function getContributionYears(now: Date = new Date()): number[] {
+  return Array.from(
+    { length: YEARS_SHOWN },
+    (_, index) => now.getFullYear() - index
+  );
+}
+
 /**
  * A whole year of empty days, matching the Jan 1 - Dec 31 range the API asks
  * GitHub for. The band renders this while a year is in flight, so a cold load

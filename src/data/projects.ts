@@ -18,7 +18,7 @@ export const projects: Project[] = [
       'A responsive portfolio built with Next.js 15, React 19 and TypeScript, showing work and skills.',
       'Implements server-side rendering and static site generation for optimal performance and SEO.',
       "Projects filter by category and each open onto a page of their own, with the card's title carrying through into the page heading.",
-      'Draws its own GitHub contribution calendar from the GitHub API, with every year a tap away.',
+      'Draws its own GitHub contribution calendar from the GitHub API, with the last three years a tap away.',
       'Opens on a Three.js rocket, drawn live in the browser.',
       'Utilises Tailwind CSS v4 for a custom design system with responsive layouts and dark mode support.',
       'Deployed with continuous integration and automated builds for seamless updates.',

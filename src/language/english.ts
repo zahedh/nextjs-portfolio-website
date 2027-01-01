@@ -194,7 +194,7 @@ export const en = {
     linkedInLabel: 'LinkedIn',
     gitHubLabel: 'GitHub',
     sessionizeLabel: 'Sessionize',
-    copyrightText: `© ${new Date().getFullYear()} Zahed Heidari`,
+    copyrightText: '© {{year}} Zahed Heidari',
     privacyLinkLabel: 'Privacy',
     email: 'zahed.heidari2@gmail.com',
   },
@@ -214,6 +214,7 @@ export const en = {
     contributions: 'contributions',
     contributionsSingular: 'contribution',
     noContributions: 'No contributions',
+    dayToCome: 'Still to come',
     scrollEarlier: 'Scroll to earlier weeks',
     scrollLater: 'Scroll to later weeks',
   },
@@ -271,6 +272,7 @@ export const en = {
 
   jobDisplay: {
     statusCurrent: 'Current',
+    now: 'Now',
     stackLabel: 'Built with',
     showDetails: 'Show details',
     hideDetails: 'Hide details',
