@@ -43,6 +43,12 @@ const bricolageGrotesque = Bricolage_Grotesque({
 
 const fontClasses = `${inter.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${bricolageGrotesque.variable}`;
 
+/**
+ * Every page is rebuilt at most once an hour, so the dates on it stay right
+ * without a deploy. Next.js reads this statically, so it must be a plain number.
+ */
+export const revalidate = 3600;
+
 /** Default metadata for the public site shell. */
 export const metadata: Metadata = {
   title: en.siteMetadata.name,

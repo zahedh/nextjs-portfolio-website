@@ -66,7 +66,12 @@ export function Footer() {
         </div>
 
         <div className="footer-meta">
-          <span>{en.footerSection.copyrightText}</span>
+          <span>
+            {en.footerSection.copyrightText.replace(
+              '{{year}}',
+              String(new Date().getFullYear())
+            )}
+          </span>
           <Link href="/privacy" className="link-accent">
             {en.footerSection.privacyLinkLabel}
           </Link>

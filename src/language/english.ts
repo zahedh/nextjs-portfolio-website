@@ -194,7 +194,7 @@ export const en = {
     linkedInLabel: 'LinkedIn',
     gitHubLabel: 'GitHub',
     sessionizeLabel: 'Sessionize',
-    copyrightText: `© ${new Date().getFullYear()} Zahed Heidari`,
+    copyrightText: '© {{year}} Zahed Heidari',
     privacyLinkLabel: 'Privacy',
     email: 'zahed.heidari2@gmail.com',
   },
